@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>广昱AI应用平台 - 优化设计稿</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-red: #C8102E;
+      --brand-red-hover: #A00D24;
+      --brand-red-light: #FDE8EB;
+      --bg-page: #F7F8FA;
+      --bg-card: #FFFFFF;
+      --bg-sidebar: #FFFFFF;
+      --bg-rightpanel: #FFFFFF;
+      --text-primary: #1D1D1F;
+      --text-secondary: #6E6E73;
+      --text-tertiary: #A1A1A6;
+      --border-color: #E5E5E5;
+      --border-light: #F0F0F0;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --sidebar-width: 220px;
+      --right-panel-width: 320px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      font-size: 14px;
+    }
+
+    /* === Top Navigation Bar === */
+    .topbar {
+      height: 64px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: var(--sidebar-width);
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: var(--brand-red);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brand-name span {
+      color: var(--brand-red);
+    }
+
+    .topbar-search {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-box {
+      width: 480px;
+      height: 40px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 10px;
+      color: var(--text-tertiary);
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--brand-red);
+      background: var(--bg-card);
+    }
+
+    .search-box svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .search-shortcut {
+      margin-left: auto;
+      padding: 2px 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .action-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--bg-page);
+    }
+
+    .action-btn svg {
+      width: 22px;
+      height: 22px;
+      color: var(--text-secondary);
+    }
+
+    .badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 18px;
+      height: 18px;
+      background: var(--brand-red);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px 6px 6px;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .user-profile:hover {
+      background: var(--bg-page);
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      background: var(--brand-red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .user-role {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    /* === Main Layout === */
+    .main-layout {
+      display: flex;
+      padding-top: 64px;
+      min-height: 100vh;
+    }
+
+    /* === Sidebar === */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      padding: 16px 12px;
+      position: fixed;
+      top: 64px;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+    }
+
+    .nav-section {
+      margin-bottom: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-bottom: 2px;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--brand-red);
+      color: white;
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-divider {
+      height: 1px;
+      background: var(--border-light);
+      margin: 12px 0;
+    }
+
+    /* === Center Content === */
+    .center-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      margin-right: var(--right-panel-width);
+      padding: 32px 40px;
+      max-width: calc(100vw - var(--sidebar-width) - var(--right-panel-width));
+    }
+
+    /* Welcome Section */
+    .welcome-section {
+      margin-bottom: 24px;
+    }
+
+    .welcome-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    /* Input Box */
+    .input-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+    }
+
+    .input-container:focus-within {
+      border-color: var(--brand-red);
+      box-shadow: 0 0 0 3px var(--brand-red-light);
+    }
+
+    .input-field {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      color: var(--text-primary);
+      font-family: inherit;
+      resize: none;
+      min-height: 24px;
+    }
+
+    .input-field::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .input-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .input-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tool-btn:hover {
+      background: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    .tool-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .tool-btn.more {
+      color: var(--brand-red);
+    }
+
+    .send-btn {
+      width: 36px;
+      height: 36px;
+      background: var(--brand-red);
+      border: none;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .send-btn:hover {
+      background: var(--brand-red-hover);
+    }
+
+    .send-btn svg {
+      width: 18px;
+      height: 18px;
+      color: white;
+    }
+
+    /* === Scene Cards (Optimized: 4 instead of 10) === */
+    .scenes-section {
+      margin-top: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .section-link {
+      font-size: 13px;
+      color: var(--brand-red);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .section-link:hover {
+      text-decoration: underline;
+    }
+
+    .scenes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .scene-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scene-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--brand-red);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .scene-card:hover {
+      border-color: var(--brand-red);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .scene-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .scene-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .scene-icon.sales { background: #FFF5E6; }
+    .scene-icon.impl { background: #E6F7FF; }
+    .scene-icon.dev { background: #F0F5FF; }
+    .scene-icon.ops { background: #F6FFED; }
+
+    .scene-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .scene-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 12px;
+      min-height: 40px;
+    }
+
+    .scene-action {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brand-red);
+    }
+
+    .scene-action svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* === System Connections === */
+    .systems-section {
+      margin-top: 32px;
+    }
+
+    .systems-grid {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .system-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .system-chip:hover {
+      border-color: var(--brand-red);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .system-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .system-icon.yonyou { background: #E6F7FF; color: #1890FF; }
+    .system-icon.bip { background: #FFF2E8; color: #FA8C16; }
+    .system-icon.cop { background: #F6FFED; color: #52C41A; }
+    .system-icon.wms { background: #F9F0FF; color: #722ED1; }
+    .system-icon.mes { background: #FFF0F6; color: #EB2F96; }
+    .system-icon.fanruan { background: #E6FFFB; color: #13C2C2; }
+    .system-icon.laiye { background: #FFF1F0; color: #F5222D; }
+
+    .system-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .system-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .system-status {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #52C41A;
+      border-radius: 50%;
+    }
+
+    /* === Right Panel === */
+    .right-panel {
+      width: var(--right-panel-width);
+      background: var(--bg-rightpanel);
+      border-left: 1px solid var(--border-color);
+      padding: 24px;
+      position: fixed;
+      top: 64px;
+      bottom: 0;
+      right: 0;
+      overflow-y: auto;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .panel-refresh {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-page);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .stat-icon.agent { background: #E6F7FF; }
+    .stat-icon.kb { background: #FFF2E8; }
+    .stat-icon.call { background: #F6FFED; }
+    .stat-icon.success { background: #FFF2F0; }
+
+    .stat-content {
+      flex: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .stat-trend {
+      font-size: 11px;
+      color: #52C41A;
+      margin-top: 2px;
+    }
+
+    .stat-trend.down {
+      color: var(--brand-red);
+    }
+
+    /* Trend Chart */
+    .chart-section {
+      margin-bottom: 24px;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .chart-period {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      padding: 4px 10px;
+      background: var(--bg-page);
+      border-radius: var(--radius-sm);
+    }
+
+    .chart-container {
+      height: 140px;
+      background: var(--bg-page);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      position: relative;
+    }
+
+    .chart-line {
+      position: absolute;
+      bottom: 40px;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background: linear-gradient(to right, 
+        transparent 0%, 
+        var(--brand-red) 10%, 
+        var(--brand-red) 90%, 
+        transparent 100%
+      );
+    }
+
+    .chart-points {
+      position: absolute;
+      bottom: 32px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      height: 60px;
+    }
+
+    .chart-point {
+      width: 8px;
+      height: 8px;
+      background: var(--brand-red);
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .chart-point::after {
+      content: attr(data-value);
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      color: var(--text-tertiary);
+    }
+
+    .chart-labels {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    /* System Status */
+    .status-section {
+      margin-bottom: 20px;
+    }
+
+    .status-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .status-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .status-name {
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #52C41A;
+    }
+
+    .status-text {
+      color: var(--text-tertiary);
+    }
+
+    /* Footer */
+    .panel-footer {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .company-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .company-logo {
+      width: 28px;
+      height: 28px;
+      background: var(--brand-red);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .company-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .copyright {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-logo">GY</div>
+      <div class="brand-name"><span>广昱</span>AI应用平台</div>
+    </div>
+    <div class="topbar-search">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        搜索应用、智能体、知识库...
+        <span class="search-shortcut">⌘ K</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="action-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span class="badge">12</span>
+      </div>
+      <div class="action-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      </div>
+      <div class="user-profile">
+        <div class="user-avatar">张</div>
+        <div class="user-info">
+          <span class="user-name">张伟</span>
+          <span class="user-role">平台管理员</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="main-layout">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="nav-section">
+        <div class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>工作台</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>智能体中心</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>知识库</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          <span>应用市场</span>
+        </div>
+      </div>
+      <div class="nav-divider"></div>
+      <div class="nav-section">
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>系统集成</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>运营分析</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m4.22-10.22l4.24-4.24M6.34 17.66l-4.24 4.24M23 12h-6m-6 0H1m20.24 4.24l-4.24-4.24M6.34 6.34L2.1 2.1"/></svg>
+          <span>平台设置</span>
+        </div>
+      </div>
+      <div class="nav-divider"></div>
+      <div class="nav-section">
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>对话记录</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Center Content -->
+    <main class="center-content">
+      <!-- Welcome & Input -->
+      <div class="welcome-section">
+        <h1 class="welcome-text">早上好，欢迎使用广昱AI应用平台</h1>
+        <div class="input-container">
+          <textarea class="input-field" rows="1" placeholder="请输入您的问题或任务，AI将为您智能处理..."></textarea>
+          <div class="input-actions">
+            <div class="input-tools">
+              <button class="tool-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                附件
+              </button>
+              <button class="tool-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                文档解析
+              </button>
+              <button class="tool-btn more">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                更多能力
+              </button>
+            </div>
+            <button class="send-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene Cards (Optimized) -->
+      <div class="scenes-section">
+        <div class="section-header">
+          <h2 class="section-title">智能场景助手</h2>
+          <span class="section-link">全部场景 →</span>
+        </div>
+        <div class="scenes-grid">
+          <div class="scene-card">
+            <div class="scene-icon sales">🎯</div>
+            <div class="scene-title">售前助手</div>
+            <div class="scene-desc">快速响应客户需求，生成专业解决方案</div>
+            <div class="scene-action">
+              进入助手
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+          <div class="scene-card">
+            <div class="scene-icon impl">📋</div>
+            <div class="scene-title">实施助手</div>
+            <div class="scene-desc">项目实施全流程跟踪，交付更高效</div>
+            <div class="scene-action">
+              进入助手
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+          <div class="scene-card">
+            <div class="scene-icon dev">💻</div>
+            <div class="scene-title">开发助手</div>
+            <div class="scene-desc">智能生成代码，提升开发效率</div>
+            <div class="scene-action">
+              进入助手
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+          <div class="scene-card">
+            <div class="scene-icon ops">🔧</div>
+            <div class="scene-title">运维助手</div>
+            <div class="scene-desc">智能监控与诊断，保障系统稳定运行</div>
+            <div class="scene-action">
+              进入助手
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Connections -->
+      <div class="systems-section">
+        <div class="section-header">
+          <h2 class="section-title">业务系统连接</h2>
+          <span class="section-link">管理连接 →</span>
+        </div>
+        <div class="systems-grid">
+          <div class="system-chip">
+            <div class="system-icon yonyou">用</div>
+            <div class="system-info">
+              <span class="system-name">用友NC/NCC</span>
+              <span class="system-status"><span class="status-dot"></span>已连接</span>
+            </div>
+          </div>
+          <div class="system-chip">
+            <div class="system-icon bip">BIP</div>
+            <div class="system-info">
+              <span class="system-name">用友BIP</span>
+              <span class="system-status"><span class="status-dot"></span>已连接</span>
+            </div>
+          </div>
+          <div class="system-chip">
+            <div class="system-icon cop">COP</div>
+            <div class="system-info">
+              <span class="system-name">致远COP</span>
+              <span class="system-status"><span class="status-dot"></span>已连接</span>
+            </div>
+          </div>
+          <div class="system-chip">
+            <div class="system-icon wms">WMS</div>
+            <div class="system-info">
+              <span class="system-name">WMS</span>
+              <span class="system-status"><span class="status-dot"></span>已连接</span>
+            </div>
+          </div>
+          <div class="system-chip">
+            <div class="system-icon mes">MES</div>
+            <div class="system-info">
+              <span class="system-name">MES/MOM</span>
+              <span class="system-status"><span class="status-dot"></span>已连接</span>
+            </div>
+          </div>
+          <div class="system-chip">
+            <div class="system-icon fanruan">BI</div>
+            <div class="system-info">
+              <span class="system-name">帆软BI</span>
+              <span class="system-status"><span class="status-dot"></span>已连接</span>
+            </div>
+          </div>
+          <div class="system-chip">
+            <div class="system-icon laiye">RPA</div>
+            <div class="system-info">
+              <span class="system-name">来也RPA</span>
+              <span class="system-status"><span class="status-dot"></span>已连接</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Panel -->
+    <aside class="right-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">平台运行概览</h3>
+        <span class="panel-refresh">更新时间：2025-05-30</span>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon agent">🤖</div>
+          <div class="stat-content">
+            <div class="stat-label">智能体</div>
+            <div class="stat-value">36</div>
+            <div class="stat-trend">↑ 较昨日 8</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon kb">📚</div>
+          <div class="stat-content">
+            <div class="stat-label">知识库</div>
+            <div class="stat-value">18</div>
+            <div class="stat-trend">↑ 较昨日 2</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon call">📞</div>
+          <div class="stat-content">
+            <div class="stat-label">今日调用</div>
+            <div class="stat-value">2,864</div>
+            <div class="stat-trend">↑ 较昨日 15.6%</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon success">✓</div>
+          <div class="stat-content">
+            <div class="stat-label">任务成功率</div>
+            <div class="stat-value">98.6%</div>
+            <div class="stat-trend">↑ 较昨日 1.2%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="chart-section">
+        <div class="chart-header">
+          <span class="chart-title">近7天调用趋势</span>
+          <span class="chart-period">调用次数</span>
+        </div>
+        <div class="chart-container">
+          <div class="chart-points">
+            <div class="chart-point" style="bottom: 20px;" data-value="1,864"></div>
+            <div class="chart-point" style="bottom: 30px;" data-value="2,185"></div>
+            <div class="chart-point" style="bottom: 35px;" data-value="2,421"></div>
+            <div class="chart-point" style="bottom: 50px;" data-value="3,102"></div>
+            <div class="chart-point" style="bottom: 45px;" data-value="2,843"></div>
+            <div class="chart-point" style="bottom: 48px;" data-value="2,976"></div>
+            <div class="chart-point" style="bottom: 42px;" data-value="2,864"></div>
+          </div>
+          <div class="chart-line"></div>
+          <div class="chart-labels">
+            <span>05-24</span>
+            <span>05-25</span>
+            <span>05-26</span>
+            <span>05-27</span>
+            <span>05-28</span>
+            <span>05-29</span>
+            <span>05-30</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Status -->
+      <div class="status-section">
+        <h4 class="status-title">系统运行状态</h4>
+        <div class="status-list">
+          <div class="status-item">
+            <span class="status-name"><span class="status-indicator"></span>API服务</span>
+            <span class="status-text">正常</span>
+          </div>
+          <div class="status-item">
+            <span class="status-name"><span class="status-indicator"></span>模型服务</span>
+            <span class="status-text">正常</span>
+          </div>
+          <div class="status-item">
+            <span class="status-name"><span class="status-indicator"></span>知识库服务</span>
+            <span class="status-text">正常</span>
+          </div>
+          <div class="status-item">
+            <span class="status-name"><span class="status-indicator"></span>向量数据库</span>
+            <span class="status-text">正常</span>
+          </div>
+          <div class="status-item">
+            <span class="status-name"><span class="status-indicator"></span>任务调度</span>
+            <span class="status-text">正常</span>
+          </div>
+          <div class="status-item">
+            <span class="status-name"><span class="status-indicator"></span>存储服务</span>
+            <span class="status-text">正常</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="panel-footer">
+        <div class="company-info">
+          <div class="company-logo">GY</div>
+          <span class="company-name">广东广昱信息科技有限公司</span>
+        </div>
+        <p class="copyright">让业务与财务更智能，让制造更高效</p>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Auto-resize textarea
+    const textarea = document.querySelector('.input-field');
+    textarea.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+    });
+
+    // Scene cards hover effect
+    document.querySelectorAll('.scene-card').forEach(card => {
+      card.addEventListener('click', () => {
+        console.log('Opening scene:', card.querySelector('.scene-title').textContent);
+      });
+    });
+  </script>
+</body>
+</html>

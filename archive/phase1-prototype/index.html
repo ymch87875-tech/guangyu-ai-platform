@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>广昱AI应用平台 - Phase 1 首页瘦身原型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* === CSS Variables (Design Tokens) === */
+    :root {
+      /* Primary - Guangyu Red */
+      --color-primary: #DC2626;
+      --color-primary-hover: #B91C1C;
+      --color-primary-light: #FEE2E2;
+      --color-primary-50: #FEF2F2;
+
+      /* Neutral */
+      --color-text-primary: #111827;
+      --color-text-secondary: #6B7280;
+      --color-text-tertiary: #9CA3AF;
+      --color-bg-page: #FFFFFF;
+      --color-bg-sidebar: #F9FAFB;
+      --color-bg-hover: #F3F4F6;
+      --color-border: #E5E7EB;
+      --color-border-light: #F3F4F6;
+
+      /* Semantic */
+      --color-success: #10B981;
+      --color-warning: #F59E0B;
+      --color-danger: #EF4444;
+      --color-info: #3B82F6;
+
+      /* Shadows */
+      --shadow-xs: 0 1px 2px 0 rgba(0,0,0,0.05);
+      --shadow-sm: 0 1px 3px 0 rgba(0,0,0,0.1);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+
+      /* Radius */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      /* Layout */
+      --sidebar-width: 240px;
+      --right-panel-width: 280px;
+      --topbar-height: 56px;
+      --font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* === Global Reset === */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; overflow: hidden; }
+    body { font-family: var(--font-family); background: var(--color-bg-page); color: var(--color-text-primary); }
+
+    /* === Layout: Three-column === */
+    .app-layout {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* === Top Bar === */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-height);
+      background: var(--color-bg-page);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      z-index: 100;
+    }
+    .topbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+    }
+    .topbar-logo-icon {
+      width: 32px; height: 32px;
+      background: var(--color-primary);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 14px;
+    }
+    .topbar-logo-text {
+      font-size: 16px; font-weight: 600; color: var(--color-text-primary);
+    }
+    .topbar-logo-text span { color: var(--color-primary); }
+    .topbar-actions {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 16px;
+    }
+    .topbar-search {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--color-bg-hover);
+      border-radius: var(--radius-full);
+      padding: 6px 16px;
+      font-size: 13px; color: var(--color-text-tertiary);
+      cursor: pointer;
+      transition: background 0.2s;
+      width: 200px;
+    }
+    .topbar-search:hover { background: var(--color-border); }
+    .topbar-search svg { width: 16px; height: 16px; }
+    .topbar-icon-btn {
+      width: 36px; height: 36px;
+      border-radius: var(--radius-full);
+      display: flex; align-items: center; justify-content: center;
+      background: var(--color-bg-hover);
+      cursor: pointer; transition: background 0.2s;
+      color: var(--color-text-secondary);
+      position: relative;
+    }
+    .topbar-icon-btn:hover { background: var(--color-border); }
+    .topbar-icon-btn svg { width: 18px; height: 18px; }
+    .topbar-icon-btn .badge {
+      position: absolute; top: 6px; right: 6px;
+      width: 8px; height: 8px;
+      background: var(--color-primary);
+      border-radius: var(--radius-full);
+    }
+    .topbar-user {
+      display: flex; align-items: center; gap: 8px;
+      cursor: pointer;
+    }
+    .topbar-user-avatar {
+      width: 32px; height: 32px;
+      background: var(--color-primary-light);
+      border-radius: var(--radius-full);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-primary); font-size: 13px; font-weight: 600;
+    }
+    .topbar-user-name {
+      font-size: 13px; color: var(--color-text-secondary);
+    }
+
+    /* === Sidebar === */
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-height); left: 0;
+      width: var(--sidebar-width);
+      height: calc(100vh - var(--topbar-height));
+      background: var(--color-bg-sidebar);
+      border-right: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      overflow-y: auto;
+    }
+    .sidebar-new-chat {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--color-primary);
+      color: white;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: background 0.2s;
+      margin-bottom: 20px;
+    }
+    .sidebar-new-chat:hover { background: var(--color-primary-hover); }
+    .sidebar-new-chat svg { width: 18px; height: 18px; }
+    .sidebar-section-title {
+      font-size: 11px; color: var(--color-text-tertiary); font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 8px; padding: 0 8px;
+    }
+    .sidebar-nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 14px; color: var(--color-text-secondary);
+      cursor: pointer; transition: all 0.15s;
+      margin-bottom: 2px;
+    }
+    .sidebar-nav-item:hover { background: var(--color-bg-hover); color: var(--color-text-primary); }
+    .sidebar-nav-item.active {
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      font-weight: 500;
+      border-left: 3px solid var(--color-primary);
+      padding-left: 9px;
+    }
+    .sidebar-nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .sidebar-divider {
+      height: 1px; background: var(--color-border);
+      margin: 12px 0;
+    }
+    .sidebar-recent-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px; color: var(--color-text-tertiary);
+      cursor: pointer; transition: all 0.15s;
+      margin-bottom: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .sidebar-recent-item:hover { background: var(--color-bg-hover); color: var(--color-text-secondary); }
+    .sidebar-bottom {
+      margin-top: auto;
+      padding-top: 12px;
+    }
+    .sidebar-user-info {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px;
+      background: var(--color-bg-hover);
+      border-radius: var(--radius-sm);
+    }
+    .sidebar-user-avatar {
+      width: 28px; height: 28px;
+      background: var(--color-primary-light);
+      border-radius: var(--radius-full);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-primary); font-size: 12px; font-weight: 600;
+    }
+    .sidebar-user-detail { font-size: 13px; }
+    .sidebar-user-detail-name { color: var(--color-text-primary); font-weight: 500; }
+    .sidebar-user-detail-role { color: var(--color-text-tertiary); font-size: 12px; }
+
+    /* === Main Content === */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      margin-top: var(--topbar-height);
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: calc(100vh - var(--topbar-height));
+      padding-right: var(--right-panel-width);
+    }
+    .home-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      max-width: 720px;
+      width: 100%;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === Greeting === */
+    .greeting {
+      text-align: center;
+    }
+    .greeting-title {
+      font-size: 20px; font-weight: 500; color: var(--color-text-primary);
+      margin-bottom: 6px;
+    }
+    .greeting-subtitle {
+      font-size: 14px; color: var(--color-text-secondary);
+    }
+
+    /* === Chat Input === */
+    .chat-input-wrapper {
+      width: 100%;
+      max-width: 680px;
+    }
+    .chat-input {
+      width: 100%;
+      background: var(--color-bg-page);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      font-size: 15px;
+      color: var(--color-text-primary);
+      resize: none;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-xs);
+      min-height: 56px;
+      font-family: var(--font-family);
+    }
+    .chat-input:focus {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .chat-input::placeholder {
+      color: var(--color-text-tertiary);
+    }
+    .chat-input-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px 0;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .chat-input-toolbar.visible { opacity: 1; }
+    .chat-input-toolbar-left {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .chat-input-toolbar-right {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .toolbar-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px; color: var(--color-text-secondary);
+      background: var(--color-bg-hover);
+      cursor: pointer; transition: all 0.15s;
+      border: none;
+    }
+    .toolbar-btn:hover { background: var(--color-border); color: var(--color-text-primary); }
+    .toolbar-btn svg { width: 16px; height: 16px; }
+    .toolbar-btn-send {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 500;
+      color: white; background: var(--color-primary);
+      cursor: pointer; transition: background 0.2s;
+      border: none;
+    }
+    .toolbar-btn-send:hover { background: var(--color-primary-hover); }
+    .toolbar-btn-send svg { width: 16px; height: 16px; }
+
+    /* === Tool Popover === */
+    .tool-popover {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 0;
+      background: var(--color-bg-page);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 8px;
+      display: none;
+      z-index: 50;
+      min-width: 240px;
+    }
+    .tool-popover.open { display: block; }
+    .tool-popover-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px; color: var(--color-text-secondary);
+      cursor: pointer; transition: all 0.15s;
+    }
+    .tool-popover-item:hover { background: var(--color-primary-light); color: var(--color-primary); }
+    .tool-popover-item svg { width: 18px; height: 18px; }
+    .tool-popover-item-desc { font-size: 12px; color: var(--color-text-tertiary); }
+
+    /* === Scene Cards === */
+    .scene-cards-title {
+      font-size: 14px; font-weight: 500; color: var(--color-text-secondary);
+      text-align: center;
+      margin-bottom: -8px;
+    }
+    .scene-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: 100%;
+      max-width: 680px;
+    }
+    .scene-card {
+      background: var(--color-bg-page);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .scene-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+    .scene-card-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .scene-card-icon-erp { background: #DBEAFE; color: #2563EB; }
+    .scene-card-icon-finance { background: #FEF3C7; color: #D97706; }
+    .scene-card-icon-dev { background: #E0E7FF; color: #4F46E5; }
+    .scene-card-icon-knowledge { background: #D1FAE5; color: #059669; }
+    .scene-card-name {
+      font-size: 16px; font-weight: 600; color: var(--color-text-primary);
+    }
+    .scene-card-desc {
+      font-size: 13px; color: var(--color-text-secondary);
+    }
+    .scene-card-tags {
+      display: flex; gap: 6px; margin-top: 4px;
+    }
+    .scene-card-tag {
+      font-size: 11px; color: var(--color-text-tertiary);
+      background: var(--color-bg-hover);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    /* === Right Panel === */
+    .right-panel {
+      position: fixed;
+      top: var(--topbar-height); right: 0;
+      width: var(--right-panel-width);
+      height: calc(100vh - var(--topbar-height));
+      background: var(--color-bg-sidebar);
+      border-left: 1px solid var(--color-border);
+      padding: 20px 16px;
+      overflow-y: auto;
+    }
+    .right-panel-section {
+      margin-bottom: 20px;
+    }
+    .right-panel-title {
+      font-size: 14px; font-weight: 600; color: var(--color-text-primary);
+      margin-bottom: 12px;
+    }
+    .right-panel-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .right-panel-stat-card {
+      background: var(--color-bg-page);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+    }
+    .right-panel-stat-value {
+      font-size: 20px; font-weight: 700; color: var(--color-text-primary);
+    }
+    .right-panel-stat-label {
+      font-size: 12px; color: var(--color-text-tertiary);
+    }
+    .right-panel-chart-placeholder {
+      background: var(--color-bg-page);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      height: 120px;
+      position: relative;
+    }
+    .chart-line {
+      position: absolute; bottom: 16px; left: 16px; right: 16px;
+      height: 60px;
+    }
+    .right-panel-system-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--color-bg-page);
+      border: 1px solid var(--color-border-light);
+      border-radius: var(--radius-sm);
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .right-panel-system-status {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .status-dot-connected {
+      width: 8px; height: 8px;
+      background: var(--color-success);
+      border-radius: var(--radius-full);
+    }
+    .status-dot-disconnected {
+      width: 8px; height: 8px;
+      background: var(--color-text-tertiary);
+      border-radius: var(--radius-full);
+    }
+    .right-panel-refresh-btn {
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px; color: var(--color-text-tertiary);
+      background: var(--color-bg-hover);
+      cursor: pointer;
+      border: none;
+      float: right;
+    }
+    .right-panel-refresh-btn svg { width: 14px; height: 14px; }
+
+    /* === Responsive adjustments === */
+    @media (max-width: 1200px) {
+      .right-panel { display: none; }
+      .main-content { padding-right: 0; }
+    }
+    @media (max-width: 900px) {
+      .sidebar { width: 64px; padding: 12px 8px; }
+      .sidebar-nav-item span, .sidebar-section-title, .sidebar-recent-item,
+      .sidebar-new-chat span, .sidebar-user-detail, .sidebar-bottom { display: none; }
+      .sidebar-new-chat { padding: 10px; }
+      :root { --sidebar-width: 64px; }
+      .topbar-logo-text { display: none; }
+      .scene-cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-logo">
+      <div class="topbar-logo-icon">GY</div>
+      <div class="topbar-logo-text"><span>广昱</span>AI应用平台</div>
+    </div>
+    <div class="topbar-actions">
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        搜索功能、应用、知识...
+      </div>
+      <div class="topbar-icon-btn" title="通知">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="badge"></div>
+      </div>
+      <div class="topbar-icon-btn" title="帮助">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      </div>
+      <div class="topbar-user">
+        <div class="topbar-user-avatar">张</div>
+        <div class="topbar-user-name">张伟</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-new-chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+      <span>新建对话</span>
+    </div>
+
+    <div class="sidebar-section-title">最近会话</div>
+    <div class="sidebar-recent-item">NC65库存配置咨询</div>
+    <div class="sidebar-recent-item">BIP财务模块问题</div>
+    <div class="sidebar-recent-item">供应链流程设计</div>
+    <div class="sidebar-recent-item">COP协同流程分析</div>
+    <div class="sidebar-recent-item" style="color: var(--color-primary);">查看全部历史 →</div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span>工作台</span>
+    </div>
+    <div class="sidebar-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>知识库</span>
+    </div>
+    <div class="sidebar-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+      <span>应用市场</span>
+    </div>
+    <div class="sidebar-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <span>已连接系统</span>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-section-title">管理区</div>
+    <div class="sidebar-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>管理后台</span>
+    </div>
+    <div class="sidebar-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      <span>开发者工具</span>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      <span>帮助</span>
+    </div>
+    <div class="sidebar-nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>设置</span>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-avatar">张</div>
+        <div class="sidebar-user-detail">
+          <div class="sidebar-user-detail-name">张伟</div>
+          <div class="sidebar-user-detail-role">实施顾问</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content - Slim Homepage -->
+  <main class="main-content">
+    <div class="home-center">
+      <!-- Greeting -->
+      <div class="greeting">
+        <div class="greeting-title">你好，我是广昱AI助手</div>
+        <div class="greeting-subtitle">选择场景开始，或直接输入问题</div>
+      </div>
+
+      <!-- Chat Input with Collapsed Tool Button -->
+      <div class="chat-input-wrapper" style="position: relative;">
+        <textarea class="chat-input" id="chatInput" placeholder="输入你的问题..." rows="1"></textarea>
+        <div class="chat-input-toolbar" id="chatToolbar">
+          <div class="chat-input-toolbar-left">
+            <button class="toolbar-btn" id="attachBtn" title="上传附件">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-2.12 2.12-6.84-6.84 2.12-2.12a2.83 2.83 0 1 1 4 4l-2.83 2.83"/><path d="m16.24 16.24-2.12 2.12-6.84-6.84 2.12-2.12"/><path d="m9.88 14.12-7.6 7.6"/><circle cx="8" cy="16" r="0"/></svg>
+              附件
+            </button>
+            <button class="toolbar-btn" id="toolBtn" title="选择工具模式">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              工具
+            </button>
+          </div>
+          <div class="chat-input-toolbar-right">
+            <button class="toolbar-btn-send" id="sendBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              发送
+            </button>
+          </div>
+        </div>
+
+        <!-- Tool Popover -->
+        <div class="tool-popover" id="toolPopover">
+          <div class="tool-popover-item" data-tool="qa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <div>
+              <div>智能问答</div>
+              <div class="tool-popover-item-desc">通用AI对话问答</div>
+            </div>
+          </div>
+          <div class="tool-popover-item" data-tool="doc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <div>
+              <div>文档解析</div>
+              <div class="tool-popover-item-desc">智能解析PDF/Word/Excel</div>
+            </div>
+          </div>
+          <div class="tool-popover-item" data-tool="data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <div>
+              <div>数据分析</div>
+              <div class="tool-popover-item-desc">SQL查询与报表分析</div>
+            </div>
+          </div>
+          <div class="tool-popover-item" data-tool="code">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <div>
+              <div>代码生成</div>
+              <div class="tool-popover-item-desc">NC65 SQL/接口开发</div>
+            </div>
+          </div>
+          <div class="tool-popover-item" data-tool="knowledge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <div>
+              <div>知识检索</div>
+              <div class="tool-popover-item-desc">企业知识库智能检索</div>
+            </div>
+          </div>
+          <div class="tool-popover-item" data-tool="flow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            <div>
+              <div>流程设计</div>
+              <div class="tool-popover-item-desc">审批流程/工作流编排</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene Cards -->
+      <div class="scene-cards-title">快速开始</div>
+      <div class="scene-cards-grid">
+        <div class="scene-card" onclick="alert('启动ERP实施助手对话')">
+          <div class="scene-card-icon scene-card-icon-erp">📊</div>
+          <div class="scene-card-name">ERP实施助手</div>
+          <div class="scene-card-desc">NC/BIP/COP实施问题咨询</div>
+          <div class="scene-card-tags">
+            <span class="scene-card-tag">NCC</span>
+            <span class="scene-card-tag">BIP</span>
+            <span class="scene-card-tag">COP</span>
+          </div>
+        </div>
+        <div class="scene-card" onclick="alert('启动财务咨询助手对话')">
+          <div class="scene-card-icon scene-card-icon-finance">💰</div>
+          <div class="scene-card-name">财务咨询助手</div>
+          <div class="scene-card-desc">财务/税务专业解答</div>
+          <div class="scene-card-tags">
+            <span class="scene-card-tag">总账</span>
+            <span class="scene-card-tag">报表</span>
+            <span class="scene-card-tag">税务</span>
+          </div>
+        </div>
+        <div class="scene-card" onclick="alert('启动技术开发助手对话')">
+          <div class="scene-card-icon scene-card-icon-dev">💻</div>
+          <div class="scene-card-name">技术开发助手</div>
+          <div class="scene-card-desc">代码/接口/集成开发问题</div>
+          <div class="scene-card-tags">
+            <span class="scene-card-tag">SQL</span>
+            <span class="scene-card-tag">API</span>
+            <span class="scene-card-tag">二开</span>
+          </div>
+        </div>
+        <div class="scene-card" onclick="alert('启动知识库问答对话')">
+          <div class="scene-card-icon scene-card-icon-knowledge">📚</div>
+          <div class="scene-card-name">知识库问答</div>
+          <div class="scene-card-desc">企业知识智能检索</div>
+          <div class="scene-card-tags">
+            <span class="scene-card-tag">文档</span>
+            <span class="scene-card-tag">FAQ</span>
+            <span class="scene-card-tag">手册</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Right Panel (Phase 1 - unchanged from original, to be enhanced in Phase 2) -->
+  <aside class="right-panel">
+    <div class="right-panel-section">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="right-panel-title">平台运行概览</div>
+        <button class="right-panel-refresh-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M21 21v-5h-5"/></svg>
+          刷新
+        </button>
+      </div>
+      <div class="right-panel-stats">
+        <div class="right-panel-stat-card">
+          <div class="right-panel-stat-value">24</div>
+          <div class="right-panel-stat-label">智能体</div>
+        </div>
+        <div class="right-panel-stat-card">
+          <div class="right-panel-stat-value">18</div>
+          <div class="right-panel-stat-label">知识库</div>
+        </div>
+        <div class="right-panel-stat-card">
+          <div class="right-panel-stat-value">1,256</div>
+          <div class="right-panel-stat-label">今日调用</div>
+        </div>
+        <div class="right-panel-stat-card">
+          <div class="right-panel-stat-value">98.5%</div>
+          <div class="right-panel-stat-label">任务成功率</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel-section">
+      <div class="right-panel-title">近7天调用趋势</div>
+      <div class="right-panel-chart-placeholder">
+        <!-- Simple SVG chart illustration -->
+        <svg viewBox="0 0 220 80" style="width: 100%; height: 100%; position: absolute; top: 10px; left: 0;">
+          <defs>
+            <linearGradient id="chartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:0.3"/>
+              <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:0"/>
+            </linearGradient>
+          </defs>
+          <path d="M10,55 L40,45 L70,50 L100,35 L130,30 L160,25 L190,20" stroke="#3B82F6" stroke-width="2" fill="none"/>
+          <path d="M10,55 L40,45 L70,50 L100,35 L130,30 L160,25 L190,20 L190,70 L10,70 Z" fill="url(#chartGrad)"/>
+          <text x="10" y="72" font-size="8" fill="#9CA3AF">周一</text>
+          <text x="40" y="72" font-size="8" fill="#9CA3AF">周二</text>
+          <text x="70" y="72" font-size="8" fill="#9CA3AF">周三</text>
+          <text x="100" y="72" font-size="8" fill="#9CA3AF">周四</text>
+          <text x="130" y="72" font-size="8" fill="#9CA3AF">周五</text>
+          <text x="160" y="72" font-size="8" fill="#9CA3AF">周六</text>
+          <text x="190" y="72" font-size="8" fill="#9CA3AF">周日</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="right-panel-section">
+      <div class="right-panel-title">已连接系统</div>
+      <div class="right-panel-system-item">
+        <span style="font-weight: 500;">NC65</span>
+        <div class="right-panel-system-status">
+          <div class="status-dot-connected"></div>
+          <span style="color: var(--color-success);">已连接</span>
+        </div>
+      </div>
+      <div class="right-panel-system-item">
+        <span style="font-weight: 500;">BIP</span>
+        <div class="right-panel-system-status">
+          <div class="status-dot-connected"></div>
+          <span style="color: var(--color-success);">已连接</span>
+        </div>
+      </div>
+      <div class="right-panel-system-item">
+        <span style="font-weight: 500;">COP</span>
+        <div class="right-panel-system-status">
+          <div class="status-dot-connected"></div>
+          <span style="color: var(--color-success);">已连接</span>
+        </div>
+      </div>
+      <div class="right-panel-system-item">
+        <span style="font-weight: 500;">WMS</span>
+        <div class="right-panel-system-status">
+          <div class="status-dot-disconnected"></div>
+          <span style="color: var(--color-text-tertiary);">未连接</span>
+        </div>
+      </div>
+      <div class="right-panel-system-item">
+        <span style="font-weight: 500;">MES</span>
+        <div class="right-panel-system-status">
+          <div class="status-dot-disconnected"></div>
+          <span style="color: var(--color-text-tertiary);">未连接</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel-section">
+      <div class="right-panel-title">系统运行状态</div>
+      <div style="display: flex; gap: 8px;">
+        <div style="padding: 6px 12px; background: #D1FAE5; border-radius: var(--radius-full); font-size: 12px; color: #059669;">
+          ● 正常运行
+        </div>
+        <div style="padding: 6px 12px; background: var(--color-bg-hover); border-radius: var(--radius-full); font-size: 12px; color: var(--color-text-tertiary);">
+          响应时间 230ms
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- JavaScript for Interactions -->
+  <script>
+    // Chat Input: Show toolbar on focus
+    const chatInput = document.getElementById('chatInput');
+    const chatToolbar = document.getElementById('chatToolbar');
+
+    chatInput.addEventListener('focus', () => {
+      chatToolbar.classList.add('visible');
+    });
+
+    // Auto-resize textarea
+    chatInput.addEventListener('input', () => {
+      chatInput.style.height = '56px';
+      chatInput.style.height = Math.min(chatInput.scrollHeight, 200) + 'px';
+    });
+
+    // Tool Popover
+    const toolBtn = document.getElementById('toolBtn');
+    const toolPopover = document.getElementById('toolPopover');
+
+    toolBtn.addEventListener('click', () => {
+      toolPopover.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!toolBtn.contains(e.target) && !toolPopover.contains(e.target)) {
+        toolPopover.classList.remove('open');
+      }
+    });
+
+    // Tool selection
+    document.querySelectorAll('.tool-popover-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const toolName = item.querySelector('div > div:first-child').textContent;
+        toolBtn.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          ${toolName}
+        `;
+        toolPopover.classList.remove('open');
+      });
+    });
+
+    // Send button
+    const sendBtn = document.getElementById('sendBtn');
+    sendBtn.addEventListener('click', () => {
+      if (chatInput.value.trim()) {
+        alert('发送消息：' + chatInput.value);
+        chatInput.value = '';
+        chatInput.style.height = '56px';
+      }
+    });
+
+    // Sidebar nav items
+    document.querySelectorAll('.sidebar-nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.sidebar-nav-item').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+      });
+    });
+
+    // Scene card hover animation
+    document.querySelectorAll('.scene-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.borderColor = 'var(--color-primary)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.borderColor = 'var(--color-border-light)';
+      });
+    });
+  </script>
+</body>
+</html>
